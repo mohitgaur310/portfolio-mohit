@@ -1,0 +1,23 @@
+import type { Request } from 'express';
+import type { Role } from '../constants';
+
+export interface AuthUser {
+  id: string;
+  email: string;
+  role: Role;
+}
+
+export interface AuthenticatedRequest extends Request {
+  user?: AuthUser;
+}
+
+declare global {
+  namespace Express {
+    interface Request {
+      user?: AuthUser;
+      requestId?: string;
+    }
+  }
+}
+
+export {};
